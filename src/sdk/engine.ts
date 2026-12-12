@@ -1133,6 +1133,7 @@ export class MatrixEngine {
   }
   async upload(accountId: string, roomId: string, file: File): Promise<{ done: Promise<void>; cancel: () => void }> {
     const sdk = await loadSdk()
+    await this.ensureEncryptionReady(accountId, roomId)
     const timeline = await this.timeline(accountId, roomId)
     const params = { source: new sdk.UploadSource.Data({ bytes: await file.arrayBuffer(), filename: file.name }), caption: undefined, formattedCaption: undefined, mentions: undefined, inReplyTo: undefined }
     // Images and files share the file API: the dedicated sendImage rejects
